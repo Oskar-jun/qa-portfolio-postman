@@ -1,0 +1,43 @@
+$kind: http-request
+name: "{{baseUrl}}/booking 2nd person"
+description: ""
+url: https://restful-booker.herokuapp.com/booking
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"firstname\": \"Duo\",\r
+
+    \  \"lastname\": \"Test2\",\r
+
+    \  \"totalprice\": 9999,\r
+
+    \  \"depositpaid\": true,\r
+
+    \  \"bookingdates\": {\r
+
+    \    \"checkin\": \"9876-54-32\",\r
+
+    \    \"checkout\": \"2026-12-25\"\r
+
+    \  },\r
+
+    \  \"additionalneeds\": \"DUO DOPPEL\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 200", function () {
+        pm.response.to.have.status(200);
+      });
+
+      const jsonData = pm.response.json();
+      console.log("Created bookingid:", jsonData.bookingid);
+
+      if (jsonData.bookingid !== undefined) {
+        pm.environment.set("bookingId", String(jsonData.bookingid));
+      }
+    language: text/javascript
+order: 2442

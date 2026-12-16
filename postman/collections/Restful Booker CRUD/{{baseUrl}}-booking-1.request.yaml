@@ -1,0 +1,6 @@
+$kind: http-request
+name: "{{baseUrl}}/booking"
+description: ""
+url: https://restful-booker.herokuapp.com/booking/{{bookingId}}}
+method: GET
+order: 3000
