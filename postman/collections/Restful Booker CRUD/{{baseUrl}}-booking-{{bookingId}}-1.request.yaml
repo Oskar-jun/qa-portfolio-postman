@@ -1,0 +1,28 @@
+$kind: http-request
+name: "{{baseUrl}}/booking/{{bookingId}}"
+description: ""
+url: "{{baseUrl}}/booking/{{bookingId}}"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+  Cookie: token={{token}}
+body:
+  type: json
+  content: "{\r
+
+    \  \"firstname\": \"Patch ChangeName Test 4\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Omitted fields match pre-PATCH state", () => {
+          const res = pm.response.json();
+
+          pm.expect(res.lastname).to.eql(pm.environment.get("expectedLastname"));
+          pm.expect(res.bookingdates.checkin).to.eql(pm.environment.get("expectedCheckin"));
+          pm.expect(res.bookingdates.checkout).to.eql(pm.environment.get("expectedCheckout"));
+      });
+    language: text/javascript
+order: 5000

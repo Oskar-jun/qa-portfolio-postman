@@ -1,0 +1,13 @@
+$kind: http-request
+name: "{{baseUrl}}/booking/{{bookingId}}"
+description: ""
+url: "{{baseUrl}}/booking/{{bookingId}}"
+method: DELETE
+headers:
+  Cookie: token={{token}}
+queryParams:
+  - key: ""
+    value: ""
+    disabled: true
+    description: ""
+order: 6000

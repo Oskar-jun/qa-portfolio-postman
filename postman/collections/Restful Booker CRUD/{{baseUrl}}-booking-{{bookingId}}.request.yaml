@@ -1,0 +1,33 @@
+$kind: http-request
+name: "{{baseUrl}}/booking/{{bookingId}}"
+description: ""
+url: "{{baseUrl}}/booking/{{bookingId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+  Cookie: token={{token}}
+body:
+  type: json
+  content: "{\r
+
+    \  \"firstname\": \"Sanders Person 3\",\r
+
+    \  \"lastname\": \"Test 3\",\r
+
+    \  \"totalprice\": 250,\r
+
+    \  \"depositpaid\": true,\r
+
+    \  \"bookingdates\": {\r
+
+    \    \"checkin\": \"2026-09-11\",\r
+
+    \    \"checkout\": \"2026-12-25\"\r
+
+    \  },\r
+
+    \  \"additionalneeds\": \"Breakfast, Double Deposit\"\r
+
+    }"
+order: 4000
