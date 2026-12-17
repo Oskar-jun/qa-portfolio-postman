@@ -17,12 +17,39 @@ body:
 scripts:
   - type: afterResponse
     code: |-
-      pm.test("Omitted fields match pre-PATCH state", () => {
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Patched and omitted fields match expected values", function () {
           const res = pm.response.json();
 
-          pm.expect(res.lastname).to.eql(pm.environment.get("expectedLastname"));
-          pm.expect(res.bookingdates.checkin).to.eql(pm.environment.get("expectedCheckin"));
-          pm.expect(res.bookingdates.checkout).to.eql(pm.environment.get("expectedCheckout"));
+          const expectedFirstname = "Patch ChangeName Test 4";
+          const expectedLastname = pm.environment.get("expectedLastname");
+          const expectedTotalprice = pm.environment.get("expectedTotalprice");
+          const expectedDepositpaid = pm.environment.get("expectedDepositpaid");
+          const expectedCheckin = pm.environment.get("expectedCheckin");
+          const expectedCheckout = pm.environment.get("expectedCheckout");
+          const expectedAdditionalneeds = pm.environment.get("expectedAdditionalneeds");
+
+          console.log("PATCH lastname -> actual:", res.lastname, "| expected:", expectedLastname);
+
+          pm.expect(res.firstname).to.eql(expectedFirstname);
+          pm.expect(res.lastname).to.eql(expectedLastname);
+          pm.expect(res.totalprice).to.eql(expectedTotalprice);
+          pm.expect(res.depositpaid).to.eql(expectedDepositpaid);
+          pm.expect(res.bookingdates.checkin).to.eql(expectedCheckin);
+          pm.expect(res.bookingdates.checkout).to.eql(expectedCheckout);
+          pm.expect(res.additionalneeds).to.eql(expectedAdditionalneeds);
       });
+
+      [
+          "expectedLastname",
+          "expectedTotalprice",
+          "expectedDepositpaid",
+          "expectedCheckin",
+          "expectedCheckout",
+          "expectedAdditionalneeds"
+      ].forEach((key) => pm.environment.unset(key));
     language: text/javascript
 order: 5000

@@ -30,4 +30,24 @@ body:
     \  \"additionalneeds\": \"Breakfast, Double Deposit\"\r
 
     }"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Response time is less than 500ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(500);
+      });
+
+      const booking = pm.response.json();
+
+      pm.environment.set("expectedLastname", booking.lastname);
+      pm.environment.set("expectedTotalprice", booking.totalprice);
+      pm.environment.set("expectedDepositpaid", booking.depositpaid);
+      pm.environment.set("expectedCheckin", booking.bookingdates.checkin);
+      pm.environment.set("expectedCheckout", booking.bookingdates.checkout);
+      pm.environment.set("expectedAdditionalneeds", booking.additionalneeds);
+    language: text/javascript
 order: 4000
