@@ -3,4 +3,15 @@ name: "{{baseUrl}}/booking"
 description: ""
 url: https://restful-booker.herokuapp.com/booking/{{bookingId}}}
 method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      const booking = pm.response.json();
+      // Note: POST /booking wraps the object under res.booking, while GET /booking/:id returns it at top-level
+      const data = booking.booking || booking;
+
+      pm.environment.set("expectedLastname", data.lastname);
+      pm.environment.set("expectedCheckin", data.bookingdates.checkin);
+      pm.environment.set("expectedCheckout", data.bookingdates.checkout);
+    language: text/javascript
 order: 3000

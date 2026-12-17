@@ -7,7 +7,7 @@ body:
   type: json
   content: "{\r
 
-    \  \"firstname\": \"Duo\",\r
+    \  \"firstname\": \"Jackson Person 2\",\r
 
     \  \"lastname\": \"Test2\",\r
 
@@ -17,7 +17,7 @@ body:
 
     \  \"bookingdates\": {\r
 
-    \    \"checkin\": \"9876-54-32\",\r
+    \    \"checkin\": \"9876-12-28\",\r
 
     \    \"checkout\": \"2026-12-25\"\r
 

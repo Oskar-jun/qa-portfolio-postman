@@ -6,3 +6,9 @@ values:
     value: ''
   - key: bookingId
     value: ''
+  - key: expectedLastname
+    value: ''
+  - key: expectedCheckin
+    value: ''
+  - key: expectedCheckout
+    value: ''

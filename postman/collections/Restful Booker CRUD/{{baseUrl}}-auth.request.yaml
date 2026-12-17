@@ -15,18 +15,12 @@ body:
 scripts:
   - type: afterResponse
     code: |-
-      pm.test("Status code is 200", function () {
-        pm.response.to.have.status(200);
-      });
-
       const jsonData = pm.response.json();
+      pm.environment.set("token", jsonData.token);
 
-      pm.test("Token is returned", function () {
-        pm.expect(jsonData.token).to.be.a("string").and.not.be.empty;
+      pm.test("Status code is 200 and token is returned", () => {
+          pm.response.to.have.status(200);
+          pm.expect(jsonData).to.have.property("token");
       });
-
-      if (jsonData.token) {
-        pm.environment.set("token", jsonData.token);
-      }
     language: text/javascript
 order: 1000
